@@ -1,58 +1,86 @@
 # Options Pricing & Risk Toolkit
 
-A Python toolkit for pricing European options using Black-Scholes, calculating option Greeks, and estimating portfolio Value at Risk (VaR), with an interactive Streamlit dashboard.
+A Python toolkit that prices European options with the Black-Scholes model, calculates the
+Greeks, and estimates portfolio Value at Risk (VaR), with an interactive Streamlit dashboard.
 
-Built as a quantitative finance learning project alongside an MBA in AI & Data Science.
+Built while studying Quantitative Finance as part of my MBA (AI & Data Science).
 
 ## Features
 
-- European call and put pricing (Black-Scholes), with continuous dividend yield
-- Delta, Gamma, Vega, Theta and Rho calculations
-- Historical, parametric and Monte Carlo VaR
-- Stock price history using yfinance
-- Streamlit dashboard for option pricing, Greek sensitivities and portfolio VaR
-- Unit tests for pricing relationships and risk calculations
+- **Black-Scholes pricing** for European calls and puts, with continuous dividend yield
+- **Greeks**: Delta, Gamma, Vega, Theta, Rho
+- **Value at Risk** using three methods: historical, parametric (normal), and Monte Carlo
+- **Live market data** via `yfinance` for the VaR calculation
+- **Streamlit dashboard** with price-vs-spot charts and a returns histogram
+- **Unit tests** covering known prices, put-call parity, Greek relationships, and VaR
 
-## Run locally
+## Project structure
+
+```
+options-risk-toolkit/
+├── app.py                  # Streamlit dashboard
+├── src/
+│   ├── black_scholes.py    # option pricing
+│   ├── greeks.py           # Delta, Gamma, Vega, Theta, Rho
+│   └── var.py              # historical / parametric / Monte Carlo VaR
+├── tests/
+│   └── test_black_scholes.py
+├── notebooks/              # exploratory analysis
+├── requirements.txt
+└── pytest.ini
+```
+
+## Getting started
 
 ```bash
-git clone https://github.com/Ritik2617/options-risk-toolkit.git
+git clone https://github.com/YOUR-USERNAME/options-risk-toolkit.git
 cd options-risk-toolkit
 python -m venv venv
-# Windows: venv\Scripts\activate
-# macOS/Linux: source venv/bin/activate
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Run tests:
+Run the tests:
 
 ```bash
 pytest
 ```
 
-## Project structure
+## Example
 
-```
-app.py
-src/
-  black_scholes.py
-  greeks.py
-  var.py
-tests/
-  test_black_scholes.py
-notebooks/
-requirements.txt
-pytest.ini
+```python
+from src.black_scholes import bs_price
+from src.greeks import all_greeks
+
+# Spot 100, strike 100, 1 year, 5% rate, 20% volatility
+print(bs_price(100, 100, 1, 0.05, 0.20, "call"))   # ~10.45
+print(all_greeks(100, 100, 1, 0.05, 0.20, "call"))
 ```
 
-## Model notes & limitations
+## The maths in plain English
 
-- Black-Scholes assumes constant volatility and models European-style options.
-- Parametric and Monte Carlo VaR use normally distributed returns and may understate extreme tail losses.
-- The dashboard uses equal portfolio weights for its VaR illustration.
-- This project is educational and is not investment advice.
+- **Black-Scholes**: the fair price of an option is the expected payoff at expiry, discounted
+  back to today, assuming the stock follows a random walk with constant volatility.
+- **Greeks**: how much the option price changes when one input moves. Delta is the stock
+  price, Gamma is how fast Delta changes, Vega is volatility, Theta is time passing, and Rho is
+  interest rates.
+- **VaR**: the loss that should not be exceeded on a given day with a given confidence (for
+  example, a 95% 1-day VaR of 2,000 means a loss bigger than 2,000 is expected on only about
+  1 day in 20).
 
-## Potential extensions
+## Limitations
 
-Implied volatility solver, binomial pricing for American options, configurable portfolio weights, and Expected Shortfall (CVaR).
+- Black-Scholes assumes constant volatility and applies to European options only.
+- Parametric and Monte Carlo VaR assume normally distributed returns, which understates tail risk.
+- VaR in the dashboard uses equal weights; this is for learning, not investment advice.
+
+## Possible next steps
+
+- Implied volatility solver
+- Binomial tree for American options
+- Custom portfolio weights and expected shortfall (CVaR)
+
+## License
+
+MIT
