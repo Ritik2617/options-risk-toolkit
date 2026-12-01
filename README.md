@@ -1,2 +1,3 @@
-# options-risk-toolkit
-Python toolkit for Black-Scholes option pricing, Greeks, and portfolio Value at Risk (VaR), with an interactive Streamlit dashboard.
+# Options Pricing & Risk Toolkit
+
+Python toolkit for European option pricing, Greeks and portfolio VaR with a Streamlit dashboard.
