@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.env
+*.key
+*.pem
+secrets.toml
+.DS_Store
+.vscode/
+.idea/
